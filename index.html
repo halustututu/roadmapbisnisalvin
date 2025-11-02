@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Jalan Bisnis AI Anda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Brilliant Blues -->
+    <!-- Application Structure Plan: Infografik ini menyajikan narasi dari ide bisnis Anda. Dimulai dengan motivasi (Hero), lalu memperkenalkan 4 Pilar Bisnis (Organization). Kemudian, menyajikan Peta Jalan bertahap (Change over time). Setelah itu, memvisualisasikan Alur Bisnis (Process Flow). Terakhir, memberikan analisis visual tentang prioritas dan tangga nilai (Comparison & Hierarchy) untuk memandu strategi pertumbuhan. Strukturnya mengalir dari konsep, ke rencana, ke proses, lalu ke strategi. -->
+    <!-- Visualization & Content Choices: 
+        1. Motivasi (Hero): Data: Kutipan. Goal: Inform. Viz: Teks besar (Big Number style). Justification: Menetapkan nada yang inspiratif. Method: HTML/Tailwind. (NO SVG).
+        2. Empat Pilar Bisnis: Data: 4 pilar. Goal: Organize. Viz: Grid 4 kartu. Justification: Memperkenalkan 4 konsep inti secara visual. Method: HTML/Tailwind Grid. (NO SVG).
+        3. Peta Jalan: Data: 4 fase roadmap. Goal: Change. Viz: Timeline vertikal. Justification: Cara paling jelas menunjukkan progresi. Method: HTML/Tailwind (bukan Mermaid/SVG).
+        4. Alur Bisnis: Data: Funnel (Medsos -> Monetisasi). Goal: Organize. Viz: Flowchart vertikal. Justification: Menampilkan proses/funnel. Method: HTML/Tailwind + Unicode Arrows (bukan Mermaid/SVG).
+        5. Matriks Prioritas: Data: Perkiraan (Effort vs Potensi) 4 pilar. Goal: Compare/Relationships. Viz: Bubble Chart. Justification: Menampilkan 3 dimensi (upaya, potensi, pilar). Method: Chart.js (Canvas). (NO SVG).
+        6. Tangga Nilai: Data: Konsep Value Ladder. Goal: Organize. Viz: Diagram Piramida/Tangga. Justification: Menunjukkan hierarki nilai. Method: HTML/Tailwind (bukan SVG).
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 400px; 
+            max-height: 450px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 350px;
+                max-height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#007BA7] to-[#00BFFF]">Peta Jalan Bisnis AI Anda</h1>
+            <p class="mt-6 text-xl md:text-2xl font-light text-gray-600 max-w-3xl mx-auto">
+                "Masa depan diciptakan oleh mereka yang berani bertindak hari ini. Bisnis AI Anda bukan hanya tentang teknologi, tapi tentang memberi nilai."
+            </p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="pillars" class="mb-16">
+            <div class="text-center mb-12 max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">Empat Pilar Bisnis Anda</h2>
+                <p class="text-lg text-gray-600">Bisnis Anda berdiri kokoh di atas empat pilar utama yang saling mendukung, mengubah konten menjadi sumber pendapatan yang berkelanjutan.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="bg-white rounded-lg shadow-xl p-8 transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4" style="color: #00A1E4;">&#128187;</div>
+                    <h3 class="text-2xl font-semibold mb-3">1. Produk Digital</h3>
+                    <p class="text-gray-600">Menjual aset digital seperti prompt AI, e-book, dan template yang memberikan solusi instan bagi audiens Anda.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-xl p-8 transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4" style="color: #00BFFF;">&#128279;</div>
+                    <h3 class="text-2xl font-semibold mb-3">2. Afiliasi Produk</h3>
+                    <p class="text-gray-600">Mendapatkan komisi dengan merekomendasikan produk dan tools AI berkualitas yang Anda percayai melalui konten video.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-xl p-8 transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4" style="color: #5F9EA0;">&#127891;</div>
+                    <h3 class="text-2xl font-semibold mb-3">3. Kelas Niche AI</h3>
+                    <p class="text-gray-600">Menjual kelas premium dan konten eksklusif yang berisi informasi AI mendalam dan sangat bermanfaat bagi audiens loyal.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-xl p-8 transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-5xl mb-4" style="color: #007BA7;">&#128241;</div>
+                    <h3 class="text-2xl font-semibold mb-3">4. Media Sosial</h3>
+                    <p class="text-gray-600">Membangun audiens dan otoritas dengan berbagi konten AI yang bermanfaat, sekaligus mengumpulkan insight berharga.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="mb-16 bg-white rounded-lg shadow-xl p-8 md:p-12">
+            <div class="text-center mb-12 max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">Peta Jalan Bisnis (Roadmap)</h2>
+                <p class="text-lg text-gray-600">Perjalanan Anda adalah sebuah maraton, bukan lari cepat. Berikut adalah tahapan logis untuk membangun bisnis Anda dari nol hingga menghasilkan.</p>
+            </div>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="border-l-4" style="border-color: #00BFFF;">
+                    
+                    <div class="mb-12 relative pl-10">
+                        <div class="absolute -left-4 top-1 w-8 h-8 rounded-full border-4 border-white" style="background-color: #007BA7;"></div>
+                        <span class="text-sm font-semibold uppercase" style="color: #007BA7;">Fase 1: Bulan 0-3</span>
+                        <h3 class="text-2xl font-semibold my-2">Fondasi & Validasi</h3>
+                        <p class="text-gray-600">Fokus 100% pada penentuan niche spesifik (misal: "AI untuk Penulis"), bangun 1-2 platform media sosial, dan buat konten bernilai tinggi untuk membangun kepercayaan. Jangan jualan dulu.</p>
+                    </div>
+                    
+                    <div class="mb-12 relative pl-10">
+                        <div class="absolute -left-4 top-1 w-8 h-8 rounded-full border-4 border-white" style="background-color: #00A1E4;"></div>
+                        <span class="text-sm font-semibold uppercase" style="color: #00A1E4;">Fase 2: Bulan 4-6</span>
+                        <h3 class="text-2xl font-semibold my-2">Pembangunan Audiens & "Kolam"</h3>
+                        <p class="text-gray-600">Buat "Lead Magnet" (e-book/prompt gratis) untuk ditukar dengan email audiens. Mulai bangun email list. Ini adalah aset utama Anda yang tidak bergantung pada algoritma.</p>
+                    </div>
+                    
+                    <div class="mb-12 relative pl-10">
+                        <div class="absolute -left-4 top-1 w-8 h-8 rounded-full border-4 border-white" style="background-color: #00BFFF;"></div>
+                        <span class="text-sm font-semibold uppercase" style="color: #00BFFF;">Fase 3: Bulan 7-12</span>
+                        <h3 class="text-2xl font-semibold my-2">Monetisasi Awal</h3>
+                        <p class="text-gray-600">Luncurkan produk digital pertama (Pillar 1) ke email list. Mulai selipkan link afiliasi (Pillar 2) di konten Anda. Uji coba dengan workshop kecil sebelum membuat kelas besar.</p>
+                    </div>
+                    
+                    <div class="relative pl-10">
+                        <div class="absolute -left-4 top-1 w-8 h-8 rounded-full border-4 border-white" style="background-color: #5F9EA0;"></div>
+                        <span class="text-sm font-semibold uppercase" style="color: #5F9EA0;">Fase 4: Tahun 2+</span>
+                        <h3 class="text-2xl font-semibold my-2">Skala & Otoritas</h3>
+                        <p class="text-gray-600">Luncurkan kelas premium (Pillar 3) Anda. Otomatiskan sistem (email marketing, dll) dan pertimbangkan untuk merekrut tim agar Anda bisa fokus pada strategi dan menjadi otoritas di niche Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="flow" class="mb-16">
+            <div class="text-center mb-12 max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">Alur Bisnis (Business Flow)</h2>
+                <p class="text-lg text-gray-600">Beginilah cara semua pilar terhubung dalam satu ekosistem yang mengubah audiens baru menjadi pelanggan setia dan kembali lagi menjadi konten.</p>
+            </div>
+            <div class="flex flex-col items-center max-w-2xl mx-auto">
+                
+                <div class="bg-white rounded-lg shadow-xl p-8 w-full text-center">
+                    <h3 class="text-2xl font-semibold">1. Media Sosial (Pillar 4)</h3>
+                    <p class="text-gray-600">Konten bermanfaat (TikTok, IG, YouTube) menarik audiens baru dan membangun kepercayaan.</p>
+                </div>
+                
+                <div class="text-6xl my-6" style="color: #00BFFF;">&darr;</div>
+                
+                <div class="bg-white rounded-lg shadow-xl p-8 w-full text-center">
+                    <h3 class="text-2xl font-semibold">2. Call to Action (CTA)</h3>
+                    <p class="text-gray-600">Audiens diarahkan ke "Link di Bio" Anda, yang berisi penawaran gratis (lead magnet) dan berbayar.</p>
+                </div>
+
+                <div class="text-6xl my-6" style="color: #00A1E4;">&darr;</div>
+
+                <div class="bg-white rounded-lg shadow-xl p-8 w-full text-center">
+                    <h3 class="text-2xl font-semibold">3. Email List (Aset Utama)</h3>
+                    <p class="text-gray-600">Audiens mendaftar ke email list untuk mendapatkan lead magnet. Di sinilah Anda membangun hubungan & penjualan.</p>
+                </div>
+
+                <div class="text-6xl my-6" style="color: #007BA7;">&darr;</div>
+
+                <div class="bg-white rounded-lg shadow-xl p-8 w-full text-center">
+                    <h3 class="text-2xl font-semibold">4. Monetisasi (Pillar 1, 2, 3)</h3>
+                    <p class="text-gray-600">Melalui email dan "Link di Bio", audiens membeli Produk Digital, mendaftar via link Afiliasi, atau bergabung dengan Kelas Premium.</p>
+                </div>
+
+                <div class="text-6xl my-6" style="color: #5F9EA0;">&darr;</div>
+
+                <div class="bg-white rounded-lg shadow-xl p-8 w-full text-center border-4" style="border-color: #5F9EA0;">
+                    <h3 class="text-2xl font-semibold">5. Siklus Feedback</h3>
+                    <p class="text-gray-600">Testimoni dan data dari pelanggan menjadi ide dan bukti sosial untuk konten media sosial baru. Siklus berulang.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="strategy" class="mb-16">
+            <div class="text-center mb-12 max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 text-gray-900">Strategi Fokus & Pertumbuhan</h2>
+                <p class="text-lg text-gray-600">Sukses bukan hanya tentang bekerja keras, tapi bekerja cerdas. Prioritaskan upaya Anda dan pahami cara meningkatkan nilai bagi pelanggan Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                
+                <div class="bg-white rounded-lg shadow-xl p-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Matriks Prioritas Pilar Bisnis</h3>
+                    <p class="text-gray-600 text-center mb-6">Visualisasi ini (berdasarkan perkiraan) menunjukkan perbandingan antara upaya yang diperlukan (sumbu X) dan potensi pendapatan (sumbu Y) untuk setiap pilar. Fokus pada kuadran kanan atas.</p>
+                    <div class="chart-container">
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-xl p-8">
+                    <h3 class="text-2xl font-semibold mb-4 text-center">Tangga Nilai (Value Ladder)</h3>
+                    <p class="text-gray-600 text-center mb-8">Pandu audiens Anda dari konten gratis hingga penawaran premium. Setiap langkah membangun kepercayaan dan meningkatkan nilai yang Anda berikan.</p>
+                    <div class="flex flex-col-reverse items-center space-y-2 space-y-reverse">
+                        
+                        <div class="w-full rounded-lg text-center p-6 text-white shadow-lg" style="background-color: #007BA7;">
+                            <span class="block text-xs uppercase">GRATIS</span>
+                            <span class="font-semibold text-lg">Konten Media Sosial</span>
+                        </div>
+                        
+                        <div class="w-10/12 rounded-lg text-center p-5 text-white shadow-lg" style="background-color: #00A1E4;">
+                            <span class="block text-xs uppercase">TUKAR EMAIL</span>
+                            <span class="font-semibold text-lg">Lead Magnet (Ebook/Prompt)</span>
+                        </div>
+                        
+                        <div class="w-8/12 rounded-lg text-center p-4 text-white shadow-lg" style="background-color: #00BFFF;">
+                            <span class="block text-xs uppercase">HARGA RENDAH ($$)</span>
+                            <span class="font-semibold text-lg">Produk Digital / Afiliasi</span>
+                        </div>
+                        
+                        <div class="w-6/12 rounded-lg text-center p-4 text-white shadow-lg" style="background-color: #5F9EA0;">
+                            <span class="block text-xs uppercase">HARGA TINGGI ($$$)</span>
+                            <span class="font-semibold text-lg">Kelas Premium</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-12 mt-12 bg-white shadow-inner">
+        <p class="text-lg text-gray-600">Ini adalah rencana yang solid. Kunci sukses ada pada **konsistensi** dan **fokus** Anda. <br>Selamat memulai!</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const labels = [
+                ['Konten Media', 'Sosial (Pillar 4)'], 
+                'Afiliasi (Pillar 2)', 
+                'Produk Digital (Pillar 1)', 
+                'Kelas Premium (Pillar 3)'
+            ];
+            
+            const priorityData = {
+                labels: labels,
+                datasets: [{
+                    label: 'Pilar Bisnis',
+                    data: [
+                        { x: 9, y: 2, r: 15 },
+                        { x: 3, y: 5, r: 18 },
+                        { x: 6, y: 8, r: 25 },
+                        { x: 8, y: 10, r: 30 }
+                    ],
+                    backgroundColor: [
+                        '#94DFFF', 
+                        '#00BFFF', 
+                        '#00A1E4', 
+                        '#007BA7'  
+                    ],
+                    borderColor: '#007BA7',
+                    borderWidth: 2,
+                    hoverBackgroundColor: '#5F9EA0'
+                }]
+            };
+
+            const priorityConfig = {
+                type: 'bubble',
+                data: priorityData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback,
+                                label: function(context) {
+                                    const d = context.raw;
+                                    return `Upaya: ${d.x} | Potensi: ${d.y}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Upaya (Effort) ->',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            min: 0,
+                            max: 11,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Potensi Pendapatan ->',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            min: 0,
+                            max: 11,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    }
+                }
+            };
+
+            const priorityChartCtx = document.getElementById('priorityChart').getContext('2d');
+            new Chart(priorityChartCtx, priorityConfig);
+        };
+    </script>
+
+</body>
+</html>
